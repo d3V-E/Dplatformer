@@ -8,15 +8,19 @@ script = ExtResource("1_l756w")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=910050786]
 
+[node name="Autosave" type="Timer" parent="CanvasLayer" unique_id=1828520288]
+autostart = true
+
 [node name="Main Button" type="TextureButton" parent="CanvasLayer" unique_id=632811671]
 anchors_preset = -1
 anchor_right = 0.031000001
 anchor_bottom = 0.056
-offset_left = 527.0
-offset_top = 273.0
-offset_right = 519.32
-offset_bottom = 264.68
+offset_left = 535.0
+offset_top = 274.0
+offset_right = 527.32
+offset_bottom = 265.68
 texture_normal = ExtResource("2_pu3va")
 
+[connection signal="timeout" from="CanvasLayer/Autosave" to="." method="_on_autosave_timeout"]
 [connection signal="button_down" from="CanvasLayer/Main Button" to="." method="_on_texture_button_button_down"]
 [connection signal="button_up" from="CanvasLayer/Main Button" to="." method="_on_main_button_button_up"]
