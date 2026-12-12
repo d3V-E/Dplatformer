@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://iktwxyqt3nkx"]
+
+[ext_resource type="Script" uid="uid://dk3igletha0f0" path="res://scripts/main_game.gd" id="1_l756w"]
+[ext_resource type="Texture2D" uid="uid://blfktmyhmgyd4" path="res://assets/Placeholder.png" id="2_pu3va"]
+
+[node name="Main Game" type="Node2D" unique_id=9009774]
+script = ExtResource("1_l756w")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=910050786]
+
+[node name="Main Button" type="TextureButton" parent="CanvasLayer" unique_id=632811671]
+anchors_preset = -1
+anchor_right = 0.031000001
+anchor_bottom = 0.056
+offset_left = 527.0
+offset_top = 273.0
+offset_right = 519.32
+offset_bottom = 264.68
+texture_normal = ExtResource("2_pu3va")
+
+[connection signal="button_down" from="CanvasLayer/Main Button" to="." method="_on_texture_button_button_down"]
+[connection signal="button_up" from="CanvasLayer/Main Button" to="." method="_on_main_button_button_up"]
