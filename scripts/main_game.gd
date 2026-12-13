@@ -27,6 +27,9 @@ var sixchance = 100
 var currentroll = ""
 var multiplier = 1
 var rebirth = 0
+var lnum = ""
+var combo = 0
+var added = 0
 var chances = {"1" : 100,
 				"2" : 100,
 				"3" : 100,
@@ -73,6 +76,7 @@ func load_data():
 func _ready():
 	showdieall()
 	load_data()
+	$CanvasLayer/Score.text = str(score)
 
 func showdieall():
 	d1.visible = true
@@ -112,41 +116,62 @@ func _on_main_button_button_up():
 	if rolling == false:
 		rolling = true
 		currentroll = getdice()
+		if currentroll == lnum:
+			combo += 1
+		else:
+			combo = 1
+		lnum = currentroll
+		if combo > 1:
+			$CanvasLayer/Combo.text = str(combo) + " X COMBO !"
+		else:
+			$CanvasLayer/Combo.text = ""
 		anim.play("Roll")
 		await anim.animation_finished
 		hidedieall()
 		if currentroll == "1":
-			score += (multiplier * 1)
+			added = (multiplier * 1 * combo)
+			$"CanvasLayer/Added num".text = "+ " + str(added)
+			score += added
 			d1.visible = true
 			p1.emitting = true
 			var tweend = get_tree().create_tween()
 			tweend.tween_property(d1 , "scale" , Vector2(4.3 , 4.3) , .1)
 		elif currentroll == "2":
-			score += (multiplier * 2)
+			added = (multiplier * 2 * combo)
+			$"CanvasLayer/Added num".text = "+ " + str(added)
+			score += added
 			d2.visible = true
 			p2.emitting = true
 			var tweend = get_tree().create_tween()
 			tweend.tween_property(d2 , "scale" , Vector2(4.3 , 4.3) , .1)
 		elif currentroll == "3":
-			score += (multiplier * 3)
+			added = (multiplier * 3 * combo)
+			$"CanvasLayer/Added num".text = "+ " + str(added)
+			score += added
 			d3.visible = true
 			p3.emitting = true
 			var tweend = get_tree().create_tween()
 			tweend.tween_property(d3 , "scale" , Vector2(4.3 , 4.3) , .1)
 		elif currentroll == "4":
-			score += (multiplier * 4)
+			added = (multiplier * 4 * combo)
+			$"CanvasLayer/Added num".text = "+ " + str(added)
+			score += added
 			d4.visible = true
 			p4.emitting = true
 			var tweend = get_tree().create_tween()
 			tweend.tween_property(d4 , "scale" , Vector2(4.3 , 4.3) , .1)
 		elif currentroll == "5":
-			score += (multiplier * 5)
+			added = (multiplier * 5 * combo)
+			$"CanvasLayer/Added num".text = "+ " + str(added)
+			score += added
 			d5.visible = true
 			p5.emitting = true
 			var tweend = get_tree().create_tween()
 			tweend.tween_property(d5 , "scale" , Vector2(4.3 , 4.3) , .1)
 		elif currentroll == "6":
-			score += (multiplier * 6)
+			added = (multiplier * 6 * combo)
+			$"CanvasLayer/Added num".text = "+ " + str(added)
+			score += added
 			d6.visible = true
 			p6.emitting = true
 			var tweend = get_tree().create_tween()
@@ -154,6 +179,7 @@ func _on_main_button_button_up():
 		rolling = false
 		emit_signal("score_changed")
 		save_data()
+		$CanvasLayer/Score.text = str(score)
 
 
 func getdice():
@@ -170,6 +196,7 @@ func getdice():
 
 
 func _on_autosave_timeout():
+	$CanvasLayer/Score.text = str(score)
 	emit_signal("score_changed")
 	emit_signal("highchance_changed")
 	emit_signal("sixchance_changed")

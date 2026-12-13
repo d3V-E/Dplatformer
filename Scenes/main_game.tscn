@@ -281,10 +281,40 @@ libraries/ = SubResource("AnimationLibrary_i47ox")
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 40.0
+offset_left = -322.0
+offset_top = 22.0
+offset_right = 325.0
+offset_bottom = 104.0
 grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 50
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Added num" type="RichTextLabel" parent="CanvasLayer" unique_id=486848342]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -133.0
+offset_top = 106.0
+offset_right = 135.0
+offset_bottom = 173.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Combo" type="RichTextLabel" parent="CanvasLayer" unique_id=1487698038]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -632.0
+offset_top = 633.0
+offset_right = 15.0
+offset_bottom = 715.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 30
+vertical_alignment = 1
 
 [connection signal="timeout" from="CanvasLayer/Autosave" to="." method="_on_autosave_timeout"]
 [connection signal="button_down" from="CanvasLayer/Main Button" to="." method="_on_texture_button_button_down"]
