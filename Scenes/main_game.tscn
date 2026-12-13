@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://iktwxyqt3nkx"]
 
 [ext_resource type="Script" uid="uid://dk3igletha0f0" path="res://scripts/main_game.gd" id="1_l756w"]
+[ext_resource type="Texture2D" uid="uid://bmph1r0dyktey" path="res://assets/Background.png" id="2_6y7pd"]
 [ext_resource type="Texture2D" uid="uid://bct15gylbda27" path="res://Assets Temp/One.png" id="2_pu3va"]
 [ext_resource type="Texture2D" uid="uid://cn61xjj0k05c3" path="res://Assets Temp/Two.png" id="3_18r40"]
 [ext_resource type="Texture2D" uid="uid://c0gubtp6ilhjy" path="res://Assets Temp/Three.png" id="4_6y7pd"]
@@ -169,8 +170,66 @@ script = ExtResource("1_l756w")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=910050786]
 
+[node name="Background" type="Sprite2D" parent="CanvasLayer" unique_id=988754656]
+position = Vector2(640, 360)
+texture = ExtResource("2_6y7pd")
+
 [node name="Autosave" type="Timer" parent="CanvasLayer" unique_id=1828520288]
 autostart = true
+
+[node name="Part1" type="CPUParticles2D" parent="CanvasLayer" unique_id=1440773403]
+position = Vector2(640, 0)
+emitting = false
+texture = ExtResource("2_pu3va")
+lifetime = 2.0
+one_shot = true
+emission_shape = 3
+emission_rect_extents = Vector2(640, 1)
+
+[node name="Part2" type="CPUParticles2D" parent="CanvasLayer" unique_id=735442147]
+position = Vector2(640, 0)
+emitting = false
+texture = ExtResource("3_18r40")
+lifetime = 2.0
+one_shot = true
+emission_shape = 3
+emission_rect_extents = Vector2(640, 1)
+
+[node name="Part3" type="CPUParticles2D" parent="CanvasLayer" unique_id=575226926]
+position = Vector2(640, 0)
+emitting = false
+texture = ExtResource("4_6y7pd")
+lifetime = 2.0
+one_shot = true
+emission_shape = 3
+emission_rect_extents = Vector2(640, 1)
+
+[node name="Part4" type="CPUParticles2D" parent="CanvasLayer" unique_id=1629648704]
+position = Vector2(640, 0)
+emitting = false
+texture = ExtResource("5_73nn6")
+lifetime = 2.0
+one_shot = true
+emission_shape = 3
+emission_rect_extents = Vector2(640, 1)
+
+[node name="Part5" type="CPUParticles2D" parent="CanvasLayer" unique_id=1923334003]
+position = Vector2(640, 0)
+emitting = false
+texture = ExtResource("6_r0mdn")
+lifetime = 2.0
+one_shot = true
+emission_shape = 3
+emission_rect_extents = Vector2(640, 1)
+
+[node name="Part6" type="CPUParticles2D" parent="CanvasLayer" unique_id=766107245]
+position = Vector2(640, 0)
+emitting = false
+texture = ExtResource("7_0xqxu")
+lifetime = 2.0
+one_shot = true
+emission_shape = 3
+emission_rect_extents = Vector2(640, 1)
 
 [node name="One" type="Sprite2D" parent="CanvasLayer" unique_id=1368508261]
 position = Vector2(640, 360)
@@ -217,6 +276,15 @@ grow_vertical = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Main Button" unique_id=286487234]
 libraries/ = SubResource("AnimationLibrary_i47ox")
+
+[node name="Score" type="RichTextLabel" parent="CanvasLayer" unique_id=163744457]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
 
 [connection signal="timeout" from="CanvasLayer/Autosave" to="." method="_on_autosave_timeout"]
 [connection signal="button_down" from="CanvasLayer/Main Button" to="." method="_on_texture_button_button_down"]

@@ -8,6 +8,14 @@ extends Node2D
 @onready var d4:Sprite2D = $CanvasLayer/Four
 @onready var d5:Sprite2D = $CanvasLayer/Five
 @onready var d6:Sprite2D = $CanvasLayer/Six
+@onready var p1:CPUParticles2D = $CanvasLayer/Part1
+@onready var p2:CPUParticles2D = $CanvasLayer/Part2
+@onready var p3:CPUParticles2D = $CanvasLayer/Part3
+@onready var p4:CPUParticles2D = $CanvasLayer/Part4
+@onready var p5:CPUParticles2D = $CanvasLayer/Part5
+@onready var p6:CPUParticles2D = $CanvasLayer/Part6
+
+
 
 const save_path = "user://userdata.save"
 
@@ -94,6 +102,13 @@ func _on_texture_button_button_down():
 func _on_main_button_button_up():
 	var tween = get_tree().create_tween()
 	tween.tween_property(buttonmain , "scale" , Vector2(1, 1), .1)
+	var tweendr = get_tree().create_tween()
+	tweendr.tween_property(d1 , "scale" , Vector2(4 , 4) , .1)
+	tweendr.tween_property(d2 , "scale" , Vector2(4 , 4) , .1)
+	tweendr.tween_property(d3 , "scale" , Vector2(4 , 4) , .1)
+	tweendr.tween_property(d4 , "scale" , Vector2(4 , 4) , .1)
+	tweendr.tween_property(d5 , "scale" , Vector2(4 , 4) , .1)
+	tweendr.tween_property(d6 , "scale" , Vector2(4 , 4) , .1)
 	if rolling == false:
 		rolling = true
 		currentroll = getdice()
@@ -103,21 +118,39 @@ func _on_main_button_button_up():
 		if currentroll == "1":
 			score += (multiplier * 1)
 			d1.visible = true
+			p1.emitting = true
+			var tweend = get_tree().create_tween()
+			tweend.tween_property(d1 , "scale" , Vector2(4.3 , 4.3) , .1)
 		elif currentroll == "2":
 			score += (multiplier * 2)
 			d2.visible = true
+			p2.emitting = true
+			var tweend = get_tree().create_tween()
+			tweend.tween_property(d2 , "scale" , Vector2(4.3 , 4.3) , .1)
 		elif currentroll == "3":
 			score += (multiplier * 3)
 			d3.visible = true
+			p3.emitting = true
+			var tweend = get_tree().create_tween()
+			tweend.tween_property(d3 , "scale" , Vector2(4.3 , 4.3) , .1)
 		elif currentroll == "4":
 			score += (multiplier * 4)
 			d4.visible = true
+			p4.emitting = true
+			var tweend = get_tree().create_tween()
+			tweend.tween_property(d4 , "scale" , Vector2(4.3 , 4.3) , .1)
 		elif currentroll == "5":
 			score += (multiplier * 5)
 			d5.visible = true
+			p5.emitting = true
+			var tweend = get_tree().create_tween()
+			tweend.tween_property(d5 , "scale" , Vector2(4.3 , 4.3) , .1)
 		elif currentroll == "6":
 			score += (multiplier * 6)
 			d6.visible = true
+			p6.emitting = true
+			var tweend = get_tree().create_tween()
+			tweend.tween_property(d6 , "scale" , Vector2(4.3 , 4.3) , .1)
 		rolling = false
 		emit_signal("score_changed")
 		save_data()
