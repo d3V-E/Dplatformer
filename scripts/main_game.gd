@@ -1,9 +1,18 @@
 extends Node2D
 
 @onready var buttonmain:TextureButton = $"CanvasLayer/Main Button"
+@onready var anim:AnimationPlayer = $"CanvasLayer/Main Button/AnimationPlayer"
+@onready var d1:Sprite2D = $CanvasLayer/One
+@onready var d2:Sprite2D = $CanvasLayer/Two
+@onready var d3:Sprite2D = $CanvasLayer/Three
+@onready var d4:Sprite2D = $CanvasLayer/Four
+@onready var d5:Sprite2D = $CanvasLayer/Five
+@onready var d6:Sprite2D = $CanvasLayer/Six
 
 const save_path = "user://userdata.save"
 
+
+var rolling = false
 var score = 0
 var highchance = 100
 var sixchance = 100
@@ -54,8 +63,24 @@ func load_data():
 
 
 func _ready():
+	showdieall()
 	load_data()
 
+func showdieall():
+	d1.visible = true
+	d2.visible = true
+	d3.visible = true
+	d4.visible = true
+	d5.visible = true
+	d6.visible = true
+
+func hidedieall():
+	d1.visible = false
+	d2.visible = false
+	d3.visible = false
+	d4.visible = false
+	d5.visible = false
+	d6.visible = false
 
 
 
@@ -69,21 +94,33 @@ func _on_texture_button_button_down():
 func _on_main_button_button_up():
 	var tween = get_tree().create_tween()
 	tween.tween_property(buttonmain , "scale" , Vector2(1, 1), .1)
-	currentroll = getdice()
-	if currentroll == "1":
-		score += (multiplier * 1)
-	elif currentroll == "2":
-		score += (multiplier * 2)
-	elif currentroll == "3":
-		score += (multiplier * 3)
-	elif currentroll == "4":
-		score += (multiplier * 4)
-	elif currentroll == "5":
-		score += (multiplier * 5)
-	elif currentroll == "6":
-		score += (multiplier * 6)
-	emit_signal("score_changed")
-	save_data()
+	if rolling == false:
+		rolling = true
+		currentroll = getdice()
+		anim.play("Roll")
+		await anim.animation_finished
+		hidedieall()
+		if currentroll == "1":
+			score += (multiplier * 1)
+			d1.visible = true
+		elif currentroll == "2":
+			score += (multiplier * 2)
+			d2.visible = true
+		elif currentroll == "3":
+			score += (multiplier * 3)
+			d3.visible = true
+		elif currentroll == "4":
+			score += (multiplier * 4)
+			d4.visible = true
+		elif currentroll == "5":
+			score += (multiplier * 5)
+			d5.visible = true
+		elif currentroll == "6":
+			score += (multiplier * 6)
+			d6.visible = true
+		rolling = false
+		emit_signal("score_changed")
+		save_data()
 
 
 func getdice():

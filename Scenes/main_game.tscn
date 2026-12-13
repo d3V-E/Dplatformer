@@ -1,7 +1,168 @@
 [gd_scene format=3 uid="uid://iktwxyqt3nkx"]
 
 [ext_resource type="Script" uid="uid://dk3igletha0f0" path="res://scripts/main_game.gd" id="1_l756w"]
-[ext_resource type="Texture2D" uid="uid://blfktmyhmgyd4" path="res://assets/Placeholder.png" id="2_pu3va"]
+[ext_resource type="Texture2D" uid="uid://bct15gylbda27" path="res://Assets Temp/One.png" id="2_pu3va"]
+[ext_resource type="Texture2D" uid="uid://cn61xjj0k05c3" path="res://Assets Temp/Two.png" id="3_18r40"]
+[ext_resource type="Texture2D" uid="uid://c0gubtp6ilhjy" path="res://Assets Temp/Three.png" id="4_6y7pd"]
+[ext_resource type="Texture2D" uid="uid://b7x0gvecn5o4t" path="res://Assets Temp/Four.png" id="5_73nn6"]
+[ext_resource type="Texture2D" uid="uid://bk18icmgugwaa" path="res://Assets Temp/Five.png" id="6_r0mdn"]
+[ext_resource type="Texture2D" uid="uid://c877a0quikg8n" path="res://Assets Temp/Six.png" id="7_0xqxu"]
+
+[sub_resource type="Animation" id="Animation_tpqse"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../One:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Two:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Three:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Four:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Five:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Six:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_c78sm"]
+resource_name = "Roll"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../One:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, false, false, false, false, true, false, false, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Two:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, true, false, false, false, true, false, false, false, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Three:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, false, false, false, false, false, true, false, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../Four:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, false, false, true, false, false, false, false, false, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../Five:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, false, false, false, true, false, false, false, false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../Six:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, false, false, true, false, false, false, false, false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i47ox"]
+_data = {
+&"RESET": SubResource("Animation_tpqse"),
+&"Roll": SubResource("Animation_c78sm")
+}
 
 [node name="Main Game" type="Node2D" unique_id=9009774]
 script = ExtResource("1_l756w")
@@ -11,15 +172,51 @@ script = ExtResource("1_l756w")
 [node name="Autosave" type="Timer" parent="CanvasLayer" unique_id=1828520288]
 autostart = true
 
+[node name="One" type="Sprite2D" parent="CanvasLayer" unique_id=1368508261]
+position = Vector2(640, 360)
+scale = Vector2(4, 4)
+texture = ExtResource("2_pu3va")
+
+[node name="Two" type="Sprite2D" parent="CanvasLayer" unique_id=2132955090]
+position = Vector2(640, 360)
+scale = Vector2(4, 4)
+texture = ExtResource("3_18r40")
+
+[node name="Three" type="Sprite2D" parent="CanvasLayer" unique_id=288547579]
+position = Vector2(640, 360)
+scale = Vector2(4, 4)
+texture = ExtResource("4_6y7pd")
+
+[node name="Four" type="Sprite2D" parent="CanvasLayer" unique_id=945144640]
+position = Vector2(640, 360)
+scale = Vector2(4, 4)
+texture = ExtResource("5_73nn6")
+
+[node name="Five" type="Sprite2D" parent="CanvasLayer" unique_id=760289797]
+position = Vector2(640, 360)
+scale = Vector2(4, 4)
+texture = ExtResource("6_r0mdn")
+
+[node name="Six" type="Sprite2D" parent="CanvasLayer" unique_id=1341316291]
+position = Vector2(640, 360)
+scale = Vector2(4, 4)
+texture = ExtResource("7_0xqxu")
+
 [node name="Main Button" type="TextureButton" parent="CanvasLayer" unique_id=632811671]
-anchors_preset = -1
-anchor_right = 0.031000001
-anchor_bottom = 0.056
-offset_left = 535.0
-offset_top = 274.0
-offset_right = 527.32
-offset_bottom = 265.68
-texture_normal = ExtResource("2_pu3va")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Main Button" unique_id=286487234]
+libraries/ = SubResource("AnimationLibrary_i47ox")
 
 [connection signal="timeout" from="CanvasLayer/Autosave" to="." method="_on_autosave_timeout"]
 [connection signal="button_down" from="CanvasLayer/Main Button" to="." method="_on_texture_button_button_down"]
