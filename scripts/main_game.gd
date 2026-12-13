@@ -14,8 +14,10 @@ extends Node2D
 @onready var p4:CPUParticles2D = $CanvasLayer/Part4
 @onready var p5:CPUParticles2D = $CanvasLayer/Part5
 @onready var p6:CPUParticles2D = $CanvasLayer/Part6
-
-
+@onready var rebt:TextureButton = $CanvasLayer/Rebirth
+@onready var close:TextureButton = $CanvasLayer/Convert/Close
+@onready var confirm:TextureButton = $CanvasLayer/Convert/Conf
+@onready var menureb = $CanvasLayer/Convert
 
 const save_path = "user://userdata.save"
 
@@ -29,6 +31,7 @@ var multiplier = 1
 var rebirth = 0
 var lnum = ""
 var combo = 0
+var rebcost = 10000
 var added = 0
 var chances = {"1" : 100,
 				"2" : 100,
@@ -43,6 +46,7 @@ signal highchance_changed
 signal sixchance_changed
 signal multiplier_changed
 signal rebirth_changed
+signal rebcost_changed
 
 func save_data():
 	var data = {
@@ -50,7 +54,8 @@ func save_data():
 		"highchance" : highchance,
 		"sixchance" : sixchance,
 		"multiplier" : multiplier,
-		"rebirth" : rebirth
+		"rebirth" : rebirth,
+		"rebcost" : rebcost
 	}
 	var file = FileAccess.open(save_path , FileAccess.WRITE)
 	file.store_var(data)
@@ -68,6 +73,7 @@ func load_data():
 			sixchance = data.get("sixchance" , 100)
 			multiplier = data.get("multiplier" , 1)
 			rebirth = data.get("rebirth" , 0)
+			rebcost = data.get("rebcost" , 10000)
 	else:
 		save_data()
 
@@ -76,6 +82,11 @@ func load_data():
 func _ready():
 	showdieall()
 	load_data()
+	hmenu()
+	buttonmain.pivot_offset = buttonmain.size / 2
+	rebt.pivot_offset = rebt.size / 2
+	close.pivot_offset = close.size / 2
+	confirm.pivot_offset = confirm.size / 2
 	$CanvasLayer/Score.text = str(score)
 
 func showdieall():
@@ -121,12 +132,12 @@ func _on_main_button_button_up():
 		else:
 			combo = 1
 		lnum = currentroll
+		anim.play("Roll")
+		await anim.animation_finished
 		if combo > 1:
 			$CanvasLayer/Combo.text = str(combo) + " X COMBO !"
 		else:
 			$CanvasLayer/Combo.text = ""
-		anim.play("Roll")
-		await anim.animation_finished
 		hidedieall()
 		if currentroll == "1":
 			added = (multiplier * 1 * combo)
@@ -201,4 +212,72 @@ func _on_autosave_timeout():
 	emit_signal("highchance_changed")
 	emit_signal("sixchance_changed")
 	emit_signal("multiplier_changed")
+	emit_signal("rebcost_changed")
+	emit_signal("rebirth_changed")
 	save_data()
+
+
+
+
+func _on_rebirth_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(rebt , "scale" , Vector2(.9 ,.9), .1)
+
+
+
+
+
+func _on_rebirth_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(rebt , "scale" , Vector2(1 , 1), .1)
+	rebmenu()
+
+
+func rebmenu():
+	menureb.visible = true
+	$CanvasLayer/Convert/Info.text = "Current Multiplier = " + str(multiplier) + "\n Current rebirth = " + str(rebirth) + "\n Cost to rebirth = " + str(rebcost)
+
+
+func hmenu():
+		menureb.visible = false
+
+
+
+
+func _on_close_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(close , "scale" , Vector2(.9, .9), .1)
+
+
+
+
+
+func _on_close_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(close , "scale" , Vector2(1, 1), .1)
+	hmenu()
+
+
+
+
+
+func _on_conf_button_down():
+	var tween = get_tree().create_tween()
+	tween.tween_property(confirm , "scale" , Vector2(.9, .9) ,.1)
+
+
+
+func _on_conf_button_up():
+	var tween = get_tree().create_tween()
+	tween.tween_property(confirm , "scale" , Vector2(1 , 1), .1)
+	if score >= rebcost:
+		rebirth += 1
+		multiplier += 1
+		score -= rebcost
+		rebcost = (rebcost * 5)
+		$CanvasLayer/Convert/Info.text = "Current Multiplier = " + str(multiplier) + "\n Current rebirth = " + str(rebirth) + "\n Cost to rebirth = " + str(rebcost)
+		emit_signal("rebirth_changed")
+		emit_signal("rebcost_changed")
+		emit_signal("score_changed")
+		emit_signal("multiplier_changed")
+		save_data()
