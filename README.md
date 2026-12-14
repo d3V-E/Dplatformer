@@ -16,7 +16,11 @@ More rebirth = More multiplier = More score
 Rebirth starts at 10k score and times 4 everytime you rebirth so it keeps increasing
 
 <img width="867" height="483" alt="image" src="https://github.com/user-attachments/assets/472cd372-ce8f-4308-b31b-bb6811e5c068" />
+
 The button in the right bottom corner is the button to open the rebirth menu
+
+
+The game progress saves via cache so data saves everytime you click and also everytime you rebirth and also every second
 
 Made using Godot v4.7.2 stable
 
